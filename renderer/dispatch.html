@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispatch - LPG Cylinder Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏭 LPG Manager</h2>
+                <div class="user-info" id="userInfo">Loading...</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+                <a href="dispatch.html" class="nav-item active">🚚 Dispatch</a>
+                <a href="return.html" class="nav-item">↩️ Return</a>
+                <a href="stock.html" class="nav-item">📦 Stock</a>
+                <a href="discrepancies.html" class="nav-item">⚠️ Discrepancies</a>
+                <a href="reports.html" class="nav-item">📄 Reports</a>
+                <a href="audit-log.html" class="nav-item">📋 Audit Log</a>
+                <a href="users.html" class="nav-item" id="usersLink">👥 Users</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="topbar">
+                <h1>Cylinder Dispatch</h1>
+                <button class="btn btn-primary" id="newDispatchBtn">+ New Dispatch</button>
+            </div>
+
+            <div class="content-area">
+                <div id="alertContainer"></div>
+
+                <!-- Dispatch Form (Hidden by default) -->
+                <div class="table-container hidden" id="dispatchFormContainer">
+                    <div class="table-header">
+                        <h2>Create New Dispatch</h2>
+                        <button class="btn btn-secondary" id="cancelFormBtn">Cancel</button>
+                    </div>
+                    <div style="padding: 20px;">
+                        <form id="dispatchForm">
+                            <div class="form-group">
+                                <label for="customerName">Customer Name</label>
+                                <input type="text" id="customerName" class="form-control" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lorryId">Select Lorry</label>
+                                <select id="lorryId" class="form-control" required>
+                                    <option value="">-- Select Lorry --</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="driverId">Select Driver</label>
+                                <select id="driverId" class="form-control" required>
+                                    <option value="">-- Select Driver --</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fullCylinders">Number of Full Cylinders</label>
+                                <input type="number" id="fullCylinders" class="form-control" min="1" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Create Dispatch</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Dispatch History -->
+                <div class="table-container mt-20">
+                    <div class="table-header">
+                        <h2>Dispatch History</h2>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order Number</th>
+                                <th>Customer</th>
+                                <th>Lorry</th>
+                                <th>Driver</th>
+                                <th>Cylinders</th>
+                                <th>Dispatch Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dispatchTableBody">
+                            <tr>
+                                <td colspan="7" class="loading">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/dispatch.js"></script>
+</body>
+
+</html>

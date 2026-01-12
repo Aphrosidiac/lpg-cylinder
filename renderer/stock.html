@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock - LPG Cylinder Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏭 LPG Manager</h2>
+                <div class="user-info" id="userInfo">Loading...</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+                <a href="dispatch.html" class="nav-item">🚚 Dispatch</a>
+                <a href="return.html" class="nav-item">↩️ Return</a>
+                <a href="stock.html" class="nav-item active">📦 Stock</a>
+                <a href="discrepancies.html" class="nav-item">⚠️ Discrepancies</a>
+                <a href="reports.html" class="nav-item">📄 Reports</a>
+                <a href="audit-log.html" class="nav-item">📋 Audit Log</a>
+                <a href="users.html" class="nav-item" id="usersLink">👥 Users</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="topbar">
+                <h1>Stock Management</h1>
+                <button class="btn btn-primary" id="refreshBtn">🔄 Refresh</button>
+            </div>
+
+            <div class="content-area">
+                <div class="stats-grid">
+                    <div class="stat-card success">
+                        <div class="stat-value" id="inStoreFull">0</div>
+                        <div class="stat-label">In Store (Full)</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-value" id="inStoreEmpty">0</div>
+                        <div class="stat-label">In Store (Empty)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="onTruckFull">0</div>
+                        <div class="stat-label">On Truck (Full)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="onTruckEmpty">0</div>
+                        <div class="stat-label">On Truck (Empty)</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>All Cylinders</h2>
+                        <div>
+                            <input type="text" id="searchInput" class="form-control"
+                                placeholder="Search serial number..."
+                                style="display: inline-block; width: 250px; margin-right: 10px;">
+                            <select id="statusFilter" class="form-control" style="display: inline-block; width: 180px;">
+                                <option value="">All Status</option>
+                                <option value="IN_STORE">In Store</option>
+                                <option value="ON_TRUCK">On Truck</option>
+                                <option value="RETURNED_FULL">Returned Full</option>
+                                <option value="RETURNED_EMPTY">Returned Empty</option>
+                            </select>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Serial Number</th>
+                                <th>Status</th>
+                                <th>Condition</th>
+                                <th>Current Lorry</th>
+                                <th>Last Updated</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cylindersTableBody">
+                            <tr>
+                                <td colspan="5" class="loading">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/stock.js"></script>
+</body>
+
+</html>

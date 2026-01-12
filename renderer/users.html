@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users - LPG Cylinder Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏭 LPG Manager</h2>
+                <div class="user-info" id="userInfo">Loading...</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+                <a href="dispatch.html" class="nav-item">🚚 Dispatch</a>
+                <a href="return.html" class="nav-item">↩️ Return</a>
+                <a href="stock.html" class="nav-item">📦 Stock</a>
+                <a href="discrepancies.html" class="nav-item">⚠️ Discrepancies</a>
+                <a href="reports.html" class="nav-item">📄 Reports</a>
+                <a href="audit-log.html" class="nav-item">📋 Audit Log</a>
+                <a href="users.html" class="nav-item active" id="usersLink">👥 Users</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="topbar">
+                <h1>User Management</h1>
+                <button class="btn btn-primary" id="addUserBtn">+ Add User</button>
+            </div>
+
+            <div class="content-area">
+                <div id="alertContainer"></div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>All Users</h2>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Full Name</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="6" class="loading">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="userModal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New User</h2>
+            </div>
+            <form id="userForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select id="role" class="form-control" required>
+                        <option value="">-- Select Role --</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Store">Store</option>
+                        <option value="Driver">Driver</option>
+                        <option value="Manager">Manager</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="closeModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script>
+        // User Management Page
+        let currentUser = null;
+
+        async function init() {
+            currentUser = await window.api.auth.getCurrentUser();
+
+            if (!currentUser || currentUser.role !== 'Admin') {
+                alert('Access denied. Admin only.');
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            updateUserInfo();
+            loadUsers();
+            setupEventListeners();
+        }
+
+        function setupEventListeners() {
+            document.getElementById('addUserBtn').addEventListener('click', () => {
+                document.getElementById('userModal').classList.remove('hidden');
+            });
+
+            document.getElementById('closeModalBtn').addEventListener('click', () => {
+                document.getElementById('userModal').classList.add('hidden');
+                document.getElementById('userForm').reset();
+            });
+
+            document.getElementById('userForm').addEventListener('submit', handleUserSubmit);
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+        }
+
+        async function loadUsers() {
+            try {
+                const users = await window.api.users.getAll();
+                renderUsers(users);
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        }
+
+        function renderUsers(users) {
+            const tbody = document.getElementById('usersTableBody');
+
+            if (users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No users found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td>${user.username}</td>
+                    <td>${user.full_name}</td>
+                    <td><span class="badge">${user.role}</span></td>
+                    <td><span class="badge badge-${user.is_active ? 'active' : 'unresolved'}">${user.is_active ? 'Active' : 'Inactive'}</span></td>
+                    <td>${formatDate(user.created_at)}</td>
+                    <td>
+                        ${user.id !== currentUser.id ? `<button class="btn btn-danger" onclick="deleteUser(${user.id}, '${user.username}')">Delete</button>` : '-'}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function handleUserSubmit(e) {
+            e.preventDefault();
+
+            const userData = {
+                username: document.getElementById('username').value,
+                fullName: document.getElementById('fullName').value,
+                password: document.getElementById('password').value,
+                role: document.getElementById('role').value
+            };
+
+            try {
+                await window.api.users.create(userData);
+                showAlert('User created successfully', 'success');
+                document.getElementById('userModal').classList.add('hidden');
+                document.getElementById('userForm').reset();
+                loadUsers();
+            } catch (error) {
+                showAlert('Failed to create user', 'error');
+            }
+        }
+
+        async function deleteUser(userId, username) {
+            if (!confirm(`Are you sure you want to delete user "${username}"?`)) return;
+
+            try {
+                await window.api.users.delete(userId);
+                showAlert('User deleted successfully', 'success');
+                loadUsers();
+            } catch (error) {
+                showAlert('Failed to delete user', 'error');
+            }
+        }
+
+        function updateUserInfo() {
+            if (currentUser) {
+                document.getElementById('userInfo').textContent = `${currentUser.full_name} (${currentUser.role})`;
+            }
+        }
+
+        async function handleLogout() {
+            await window.api.auth.logout();
+            window.location.href = 'index.html';
+        }
+
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            alertContainer.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => alertContainer.innerHTML = '', 5000);
+        }
+
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('en-MY') + ' ' + new Date(dateString).toLocaleTimeString('en-MY');
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

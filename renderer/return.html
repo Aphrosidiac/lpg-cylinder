@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Return - LPG Cylinder Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏭 LPG Manager</h2>
+                <div class="user-info" id="userInfo">Loading...</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+                <a href="dispatch.html" class="nav-item">🚚 Dispatch</a>
+                <a href="return.html" class="nav-item active">↩️ Return</a>
+                <a href="stock.html" class="nav-item">📦 Stock</a>
+                <a href="discrepancies.html" class="nav-item">⚠️ Discrepancies</a>
+                <a href="reports.html" class="nav-item">📄 Reports</a>
+                <a href="audit-log.html" class="nav-item">📋 Audit Log</a>
+                <a href="users.html" class="nav-item" id="usersLink">👥 Users</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="topbar">
+                <h1>Return Cylinders</h1>
+                <button class="btn btn-primary" id="newReturnBtn">+ Record Return</button>
+            </div>
+
+            <div class="content-area">
+                <div id="alertContainer"></div>
+
+                <!-- Return Form (Hidden by default) -->
+                <div class="table-container hidden" id="returnFormContainer">
+                    <div class="table-header">
+                        <h2>Record Cylinder Return</h2>
+                        <button class="btn btn-secondary" id="cancelFormBtn">Cancel</button>
+                    </div>
+                    <div style="padding: 20px;">
+                        <form id="returnForm">
+                            <div class="form-group">
+                                <label for="dispatchId">Select Dispatch</label>
+                                <select id="dispatchId" class="form-control" required>
+                                    <option value="">-- Select Active Dispatch --</option>
+                                </select>
+                            </div>
+
+                            <div id="dispatchInfo" class="alert alert-info hidden" style="margin-bottom: 20px;">
+                                <div><strong>Order Number:</strong> <span id="infoOrderNumber"></span></div>
+                                <div><strong>Dispatched Cylinders:</strong> <span id="infoDispatched"></span></div>
+                                <div><strong>Lorry:</strong> <span id="infoLorry"></span></div>
+                                <div><strong>Driver:</strong> <span id="infoDriver"></span></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fullReturned">Full Cylinders Returned</label>
+                                <input type="number" id="fullReturned" class="form-control" min="0" value="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="emptyReturned">Empty Cylinders Returned</label>
+                                <input type="number" id="emptyReturned" class="form-control" min="0" value="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Total Returned: <strong id="totalReturned">0</strong></label>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notes">Notes (Optional)</label>
+                                <textarea id="notes" class="form-control" rows="3"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Record Return</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Return History -->
+                <div class="table-container mt-20">
+                    <div class="table-header">
+                        <h2>Return History</h2>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order Number</th>
+                                <th>Lorry</th>
+                                <th>Driver</th>
+                                <th>Dispatched</th>
+                                <th>Full Returned</th>
+                                <th>Empty Returned</th>
+                                <th>Total</th>
+                                <th>Discrepancy</th>
+                                <th>Return Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="returnTableBody">
+                            <tr>
+                                <td colspan="9" class="loading">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/return.js"></script>
+</body>
+
+</html>

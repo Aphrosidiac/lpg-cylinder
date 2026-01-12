@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - LPG Cylinder Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏭 LPG Manager</h2>
+                <div class="user-info" id="userInfo">Loading...</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+                <a href="dispatch.html" class="nav-item">🚚 Dispatch</a>
+                <a href="return.html" class="nav-item">↩️ Return</a>
+                <a href="stock.html" class="nav-item">📦 Stock</a>
+                <a href="discrepancies.html" class="nav-item">⚠️ Discrepancies</a>
+                <a href="reports.html" class="nav-item active">📄 Reports</a>
+                <a href="audit-log.html" class="nav-item">📋 Audit Log</a>
+                <a href="users.html" class="nav-item" id="usersLink">👥 Users</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="topbar">
+                <h1>Reports & Export</h1>
+            </div>
+
+            <div class="content-area">
+                <div id="alertContainer"></div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>📊 Stock Report</h2>
+                        </div>
+                        <div style="padding: 20px;">
+                            <p style="color: var(--text-light); margin-bottom: 20px;">
+                                Export current stock status with full/empty breakdown.
+                            </p>
+                            <button class="btn btn-primary btn-block" id="exportStockBtn">
+                                Export Stock Report (CSV)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>🚚 Dispatch & Return Report</h2>
+                        </div>
+                        <div style="padding: 20px;">
+                            <p style="color: var(--text-light); margin-bottom: 20px;">
+                                Export all dispatch and return records with discrepancies.
+                            </p>
+                            <button class="btn btn-primary btn-block" id="exportDispatchReturnBtn">
+                                Export Dispatch & Return (CSV)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>📦 Cylinder List</h2>
+                        </div>
+                        <div style="padding: 20px;">
+                            <p style="color: var(--text-light); margin-bottom: 20px;">
+                                Export complete cylinder inventory with status.
+                            </p>
+                            <button class="btn btn-primary btn-block" id="exportCylindersBtn">
+                                Export Cylinders (CSV)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>⚠️ Discrepancy Report</h2>
+                        </div>
+                        <div style="padding: 20px;">
+                            <p style="color: var(--text-light); margin-bottom: 20px;">
+                                Export all discrepancy records for investigation.
+                            </p>
+                            <button class="btn btn-primary btn-block" id="exportDiscrepanciesBtn">
+                                Export Discrepancies (CSV)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container mt-20">
+                    <div class="table-header">
+                        <h2>Summary Statistics</h2>
+                    </div>
+                    <div style="padding: 20px;">
+                        <table style="width: 100%;">
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 10px; font-weight: 600;">Total Cylinders</td>
+                                    <td id="summaryTotal" style="padding: 10px;">-</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; font-weight: 600;">In Store (Full)</td>
+                                    <td id="summaryInStoreFull" style="padding: 10px;">-</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; font-weight: 600;">In Store (Empty)</td>
+                                    <td id="summaryInStoreEmpty" style="padding: 10px;">-</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; font-weight: 600;">On Truck</td>
+                                    <td id="summaryOnTruck" style="padding: 10px;">-</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; font-weight: 600;">Unresolved Discrepancies</td>
+                                    <td id="summaryDiscrepancies" style="padding: 10px;">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+
+</html>

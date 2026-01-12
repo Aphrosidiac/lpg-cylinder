@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - LPG Cylinder Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏭 LPG Manager</h2>
+                <div class="user-info" id="userInfo">Loading...</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">📊 Dashboard</a>
+                <a href="dispatch.html" class="nav-item">🚚 Dispatch</a>
+                <a href="return.html" class="nav-item">↩️ Return</a>
+                <a href="stock.html" class="nav-item">📦 Stock</a>
+                <a href="discrepancies.html" class="nav-item">⚠️ Discrepancies</a>
+                <a href="reports.html" class="nav-item">📄 Reports</a>
+                <a href="audit-log.html" class="nav-item">📋 Audit Log</a>
+                <a href="users.html" class="nav-item" id="usersLink">👥 Users</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="topbar">
+                <h1>Dashboard</h1>
+                <button class="btn btn-primary" id="refreshBtn">🔄 Refresh</button>
+            </div>
+
+            <div class="content-area">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalCylinders">0</div>
+                        <div class="stat-label">Total Cylinders</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-value" id="inStore">0</div>
+                        <div class="stat-label">In Store</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-value" id="onTruck">0</div>
+                        <div class="stat-label">On Truck</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="fullCylinders">0</div>
+                        <div class="stat-label">Full Cylinders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="emptyCylinders">0</div>
+                        <div class="stat-label">Empty Cylinders</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-value" id="discrepancies">0</div>
+                        <div class="stat-label">Discrepancies</div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Stock Distribution</h3>
+                        <canvas id="stockPieChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Full vs Empty Cylinders</h3>
+                        <canvas id="fullEmptyChart"></canvas>
+                    </div>
+                    <div class="chart-card" style="grid-column: 1 / -1;">
+                        <h3>7-Day Trend (Dispatch & Return)</h3>
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Recent Dispatches</h2>
+                    </div>
+                    <table id="recentDispatchesTable">
+                        <thead>
+                            <tr>
+                                <th>Order Number</th>
+                                <th>Lorry</th>
+                                <th>Driver</th>
+                                <th>Cylinders</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentDispatchesBody">
+                            <tr>
+                                <td colspan="6" class="loading">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
